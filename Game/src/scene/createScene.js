@@ -17,13 +17,13 @@ export async function createScene(canvas) {
   scene.clearColor = new BABYLON.Color4(0.05, 0.05, 0.08, 1);
 
   // ── Caméra ────────────────────────────────────────────────────────────────
-  // PAS de attachControl → l'utilisateur ne peut pas bouger la caméra.
   // Le CameraSystem gère tout : plan fixe + zooms animés.
   const camera = new BABYLON.ArcRotateCamera(
     'mainCamera', -Math.PI, Math.PI / 3, 8,
     BABYLON.Vector3.Zero(), scene
   );
   // camera.attachControl() intentionnellement absent
+  camera.attachControl()
 
   // ── Lumières de fallback ──────────────────────────────────────────────────
   const hemi = new BABYLON.HemisphericLight('hemi', new BABYLON.Vector3(0, 1, 0), scene);
@@ -33,17 +33,25 @@ export async function createScene(canvas) {
 
   // ── Chargement GLB ────────────────────────────────────────────────────────
   try {
-    const result = await BABYLON.SceneLoader.ImportMeshAsync("", "/", "scene_disco.glb", scene);
+    const result = await BABYLON.SceneLoader.ImportMeshAsync("", "/", "scene.glb", scene);
 
     // ── Objets interactifs ────────────────────────────────────────────────
     const interactiveObjects = [];
 
-    result.meshes.forEach(mesh => {
-      const extras = _findExtrasInAncestors(mesh);
-      if (!extras?.interactive) return;
+  result.meshes.forEach(mesh => {
+    const extras = _findExtrasInAncestors(mesh);
+    
+    // --- APPLICATION DU SHADER PEINTURE ---
+    // On vérifie que le mesh a un matériau PBR (le standard glTF)
+    if (mesh.material) {
+      // FORCE BABYLON A LIRE LA NORMAL MAP EN OBJECT SPACE
+      mesh.material.useObjectSpaceNormalMap = true;
+    }
 
-      const key  = String(extras.interactive);
-      const data = OBJECTS_DATA[key];
+    if (!extras?.interactive) return;
+
+    const key  = String(extras.interactive);
+    const data = OBJECTS_DATA[key];
 
       if (!data) {
         console.warn(`Clé "${key}" (mesh: ${mesh.name}) absente de OBJECTS_DATA.`);
