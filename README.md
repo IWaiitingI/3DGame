@@ -2,7 +2,7 @@
 
 A web-based 3D point-and-click narrative game built with **Babylon.js** and **Vite**. The game features a fixed-camera perspective with high-quality interactive environments exported from Blender.
 
-## 🚀 Current Project State
+## Current Project State
 
 The project has a solid technical foundation focused on the bridge between 3D modeling and web interaction:
 
@@ -21,7 +21,7 @@ The project has a solid technical foundation focused on the bridge between 3D mo
 
 ---
 
-## 🛠 Tech Stack
+## Tech Stack
 * **Framework**: [Babylon.js](https://www.babylonjs.com/)
 * **Bundler**: [Vite](https://vitejs.dev/)
 * **Language**: JavaScript (ES6+)
@@ -29,7 +29,7 @@ The project has a solid technical foundation focused on the bridge between 3D mo
 
 ---
 
-## 📝 Roadmap & Work in Progress
+## Roadmap & Work in Progress
 
 The project is moving from a technical demo toward a full game experience. The next development phases include:
 
@@ -53,7 +53,7 @@ The project is moving from a technical demo toward a full game experience. The n
 
 ---
 
-## ⚙️ How to Run
+## How to Run
 
 1.  **Install dependencies**:
     ```bash
